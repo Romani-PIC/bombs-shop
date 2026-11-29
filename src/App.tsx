@@ -8,23 +8,21 @@ import QuestsTab from "./components/tabs/QuestsTab";
 import MenuTab from "./components/tabs/MenuTab";
 import AdminTab from "./components/tabs/AdminTab";
 import OrderScreen from "./components/order/OrderScreen";
-import TermsScreen from "./components/TermsScreen"; // Импортируем экран соглашения
-import { getUserId } from "./lib/telegram";
+import TermsScreen from "./components/TermsScreen";
+import { getUserId, tg } from "./lib/telegram";
 
-const MY_TELEGRAM_ID = 8488032513; // <--- ВСТАВЬ СЮДА СВОЙ ID
+const MY_TELEGRAM_ID = 8488032513; // Твой ID
 
 export default function App() {
   const [tab, setTab] = useState<TabKey>("catalog");
   const [isCartOpen, setIsCartOpen] = useState(false);
   
-  // Проверяем, согласился ли уже пользователь с условиями
   const [isAgreed, setIsAgreed] = useState(false);
   const [isChecking, setIsChecking] = useState(true);
 
   const { loadProducts, loadOrders, subscribeRealtime, initProfile } = useStore();
 
   useEffect(() => {
-    // Если в памяти телефона есть запись, что он согласился - пускаем сразу
     if (localStorage.getItem("bombs_terms_accepted") === "true") {
       setIsAgreed(true);
     }
@@ -39,10 +37,18 @@ export default function App() {
 
   const isAdmin = getUserId() === MY_TELEGRAM_ID || window.location.search.includes("admin");
 
-  // Пока проверяем память телефона - показываем пустой экран (чтобы не было мигания)
+  // ВРЕМЕННАЯ ОТЛАДКА
+  useEffect(() => {
+    const refParam = tg?.initDataUnsafe?.start_param;
+    if (refParam) {
+      console.log("🔥 ОТЛАДКА: Программа увидела реферальный параметр:", refParam);
+    } else {
+      console.log("❌ ОТЛАДКА: Параметр ref_ НЕ найден.");
+    }
+  }, []);
+
   if (isChecking) return <div className="min-h-screen bg-[#0A0F08]"></div>;
 
-  // Если не согласился и это не админ (чтобы ты мог тестировать) - показываем соглашение
   if (!isAgreed && !isAdmin) {
     return <TermsScreen onAccept={() => setIsAgreed(true)} />;
   }
@@ -53,7 +59,6 @@ export default function App() {
 
   return (
     <div className="min-h-full pb-28 max-w-md mx-auto relative text-white bg-[#0A0F08]">
-      
       {/* 2D ФОН */}
       <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
         <div className="absolute top-[8%] left-[10%] w-[45px] h-[45px] bg-[#E8FF3A] rounded-full shadow-[0_0_40px_#E8FF3A] opacity-80"></div>
