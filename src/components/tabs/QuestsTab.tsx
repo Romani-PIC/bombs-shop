@@ -38,8 +38,8 @@ export default function QuestsTab() {
           
           <div className="text-xs text-gray-300 mb-3 space-y-1 bg-[#1A2414] p-2 rounded-lg border border-gray-700/50">
             <p>За каждого друга вы получаете:</p>
-            <p>🔸 <b>+5 🧨</b> за регистрацию друга</p>
-            <p>🔸 <b>10% кэшбэка 🧨</b> с каждого его заказа!</p>
+            <p>❄️ <b>+5 🧨</b> за регистрацию друга</p>
+            <p>❄️ <b>10% кэшбэка 🧨</b> с каждого его заказа!</p>
           </div>
 
           <button onClick={copyLink} className="btn-accent w-full py-2 text-sm">Скопировать ссылку</button>
