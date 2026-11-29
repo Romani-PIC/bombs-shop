@@ -11,7 +11,8 @@ import OrderScreen from "./components/order/OrderScreen";
 import TermsScreen from "./components/TermsScreen";
 import { getUserId, tg } from "./lib/telegram";
 
-const MY_TELEGRAM_ID = 8488032513; // Твой ID
+// Твой ID (Админ)
+const MY_TELEGRAM_ID = 8488032513; 
 
 export default function App() {
   const [tab, setTab] = useState<TabKey>("catalog");
@@ -37,15 +38,13 @@ export default function App() {
 
   const isAdmin = getUserId() === MY_TELEGRAM_ID || window.location.search.includes("admin");
 
-  // ВРЕМЕННАЯ ОТЛАДКА
-  useEffect(() => {
-    const refParam = tg?.initDataUnsafe?.start_param;
-    if (refParam) {
-      console.log("🔥 ОТЛАДКА: Программа увидела реферальный параметр:", refParam);
-    } else {
-      console.log("❌ ОТЛАДКА: Параметр ref_ НЕ найден.");
-    }
-  }, []);
+  // ВРЕМЕННАЯ ОТЛАДКА (Выведем на экран)
+  const refParam = tg?.initDataUnsafe?.start_param;
+  const debugBanner = (
+    <div className="fixed top-0 left-0 right-0 bg-red-600 text-white text-center py-2 text-xs font-bold z-[9999]">
+      {refParam ? `🔥 Параметр: ${refParam}` : "❌ Параметр ref НЕ найден"}
+    </div>
+  );
 
   if (isChecking) return <div className="min-h-screen bg-[#0A0F08]"></div>;
 
@@ -59,6 +58,10 @@ export default function App() {
 
   return (
     <div className="min-h-full pb-28 max-w-md mx-auto relative text-white bg-[#0A0F08]">
+      
+      {/* ВЫВОДИМ ОТЛАДКУ НА ЭКРАН */}
+      {debugBanner}
+
       {/* 2D ФОН */}
       <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
         <div className="absolute top-[8%] left-[10%] w-[45px] h-[45px] bg-[#E8FF3A] rounded-full shadow-[0_0_40px_#E8FF3A] opacity-80"></div>
@@ -81,8 +84,8 @@ export default function App() {
         ))}
       </div>
 
-      {/* Контент */}
-      <div className="pt-8 relative z-30">
+      {/* Контент вкладок */}
+      <div className="pt-12 relative z-30">
         {tab === "catalog" && <CatalogTab onOrderClick={() => setIsCartOpen(true)} />}
         {tab === "promotions" && <PromotionsTab />}
         {tab === "quests" && <QuestsTab />}
@@ -91,6 +94,7 @@ export default function App() {
         {tab === "admin" && isAdmin && <AdminTab />}
       </div>
 
+      {/* Нижнее меню */}
       <BottomNav active={tab} onChange={setTab} isAdmin={isAdmin} />
     </div>
   );
