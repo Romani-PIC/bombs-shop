@@ -8,7 +8,7 @@ export default function QuestsTab() {
   const showToast = (m: string) => { setToast(m); setTimeout(() => setToast(""), 2500); };
 
   const friendsCount = 0; // В будущем здесь будет реальный подсчет
-  const botLink = `https://t.me/Bombs_ShopBot/BombsShop?startapp=ref_${profile?.telegram_id}`;
+  const botLink = `https://t.me/Bombs_ShopBot/shop?startapp=ref_${profile?.telegram_id}`;
 
   const copyLink = () => {
     navigator.clipboard.writeText(botLink);

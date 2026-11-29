@@ -2,7 +2,7 @@ import { useStore } from "../../store/useStore";
 
 export default function MenuTab() {
   const { profile, orders } = useStore();
-  const botLink = `https://t.me/Bombs_ShopBot/BombsShop?startapp=ref_${profile?.telegram_id || ""}`;
+  const botLink = `https://t.me/Bombs_ShopBot/shop?startapp=ref_${profile?.telegram_id || ""}`;
 
   const activeOrders = orders.filter(o => o.status !== "archived");
   const archivedOrders = orders.filter(o => o.status === "archived");
