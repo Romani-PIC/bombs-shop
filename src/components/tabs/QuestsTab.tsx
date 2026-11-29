@@ -1,14 +1,16 @@
 import { useState } from "react";
 import { useStore } from "../../store/useStore";
+import { getUserId } from "../../lib/telegram";
 
 export default function QuestsTab() {
-  const { profile, claimQuestSubscribe, claimQuest25 } = useStore(); // Оставляем старое название функции, чтобы не ломать код
+  const { profile, claimQuestSubscribe, claimQuest25 } = useStore();
   const [toast, setToast] = useState("");
   
   const showToast = (m: string) => { setToast(m); setTimeout(() => setToast(""), 2500); };
 
-  const friendsCount = 0; // В будущем здесь будет реальный подсчет
-  const botLink = `https://t.me/Bombs_ShopBot/shop?startapp=ref_${profile?.telegram_id}`;
+  const friendsCount = 0; 
+  const myId = getUserId();
+  const botLink = `https://t.me/Bombs_ShopBot/shop?startapp=ref_${myId}`;
 
   const copyLink = () => {
     navigator.clipboard.writeText(botLink);
@@ -30,13 +32,19 @@ export default function QuestsTab() {
           )}
         </div>
 
-        <div className="card p-4 border-[#E8FF3A]/50">
+        {/* Обновленный блок с приглашением */}
+        <div className="card p-4 border-[#E8FF3A]/50 bg-[#131A10]">
           <h3 className="font-bold text-lg text-white">Приглашай друзей</h3>
-          <p className="text-sm text-gray-400 mb-3">Получай 5 🧨 за каждого друга</p>
+          
+          <div className="text-xs text-gray-300 mb-3 space-y-1 bg-[#1A2414] p-2 rounded-lg border border-gray-700/50">
+            <p>За каждого друга вы получаете:</p>
+            <p>🔸 <b>+5 🧨</b> за регистрацию друга</p>
+            <p>🔸 <b>10% кэшбэка 🧨</b> с каждого его заказа!</p>
+          </div>
+
           <button onClick={copyLink} className="btn-accent w-full py-2 text-sm">Скопировать ссылку</button>
         </div>
 
-        {/* КВЕСТ НЕДЕЛИ (8 ДРУЗЕЙ) */}
         <div className="card p-4 bg-gradient-to-br from-[#131A10] to-[#1B2417] border-[#A6E22E]">
           <h3 className="font-bold text-lg text-white">Пригласи 8 друзей</h3>
           <p className="text-sm text-gray-400 mb-2">Награда: 100 🧨</p>
