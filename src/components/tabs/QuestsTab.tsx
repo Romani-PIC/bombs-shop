@@ -1,16 +1,31 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useStore } from "../../store/useStore";
 import { getUserId } from "../../lib/telegram";
+import { supabase } from "../../lib/supabase";
 
 export default function QuestsTab() {
   const { profile, claimQuestSubscribe, claimQuest25 } = useStore();
   const [toast, setToast] = useState("");
+  const [friendsCount, setFriendsCount] = useState(0); // Теперь это реальная переменная
   
   const showToast = (m: string) => { setToast(m); setTimeout(() => setToast(""), 2500); };
 
-  const friendsCount = 0; 
   const myId = getUserId();
   const botLink = `https://t.me/Bombs_ShopBot/shop?startapp=ref_${myId}`;
+
+  // Запрашиваем у базы, сколько человек пришло по нашей ссылке
+  useEffect(() => {
+    const fetchFriendsCount = async () => {
+      if (!myId) return;
+      const { count } = await supabase
+        .from("profiles")
+        .select("*", { count: "exact", head: true })
+        .eq("referred_by", myId);
+      
+      if (count !== null) setFriendsCount(count);
+    };
+    fetchFriendsCount();
+  }, [myId]);
 
   const copyLink = () => {
     navigator.clipboard.writeText(botLink);
@@ -32,7 +47,6 @@ export default function QuestsTab() {
           )}
         </div>
 
-        {/* Обновленный блок с приглашением */}
         <div className="card p-4 border-[#E8FF3A]/50 bg-[#131A10]">
           <h3 className="font-bold text-lg text-white">Приглашай друзей</h3>
           
@@ -48,9 +62,11 @@ export default function QuestsTab() {
         <div className="card p-4 bg-gradient-to-br from-[#131A10] to-[#1B2417] border-[#A6E22E]">
           <h3 className="font-bold text-lg text-white">Пригласи 8 друзей</h3>
           <p className="text-sm text-gray-400 mb-2">Награда: 100 🧨</p>
+          
           <div className="w-full bg-gray-700 h-2 rounded-full mb-3">
-            <div className="bg-green-400 h-2 rounded-full" style={{ width: `${(friendsCount / 8) * 100}%` }}></div>
+            <div className="bg-green-400 h-2 rounded-full transition-all duration-500" style={{ width: `${Math.min((friendsCount / 8) * 100, 100)}%` }}></div>
           </div>
+          
           {friendsCount >= 8 && !profile?.quest_25_claimed ? (
             <button onClick={claimQuest25} className="btn-accent w-full py-2 text-sm bg-green-500">Забрать 100 🧨</button>
           ) : (
